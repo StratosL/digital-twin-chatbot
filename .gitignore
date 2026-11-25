@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+*.env.old
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Type checking / linting caches
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.pytest_cache/
+
+# E2E test screenshots (regenerated on each run)
+tests/screenshots/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Database
+*.db
+data/
+!app/knowledge/data/
+
+# Claude Code
+.claude/
+.agents/
+
+# OS
+.DS_Store
+Thumbs.db

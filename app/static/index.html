@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chatbot Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+      background: #f9fafb;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      margin-top: 32px;
+    }
+
+    p {
+      line-height: 1.7;
+      margin-bottom: 16px;
+      color: #374151;
+    }
+
+    .embed-section {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 32px;
+    }
+
+    .embed-section h2 {
+      margin-top: 0;
+    }
+
+    pre {
+      background: #1f2937;
+      color: #e5e7eb;
+      padding: 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #1e3a8a;
+      color: white;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Chatbot <span class="badge">Demo</span></h1>
+    <p class="subtitle">Click the chat bubble in the bottom-right corner to try it out.</p>
+    <p><button type="button" data-chat-open hidden>Talk to this Project</button></p>
+
+    <p>
+      This is a production-ready AI chatbot scaffold powered by FastAPI, Pydantic AI, and
+      SQLite with vector search. It streams responses via Server-Sent Events and is designed
+      to be embedded on any website.
+    </p>
+
+    <h2>Features</h2>
+    <p>
+      RAG-powered knowledge base, real-time SSE streaming, embeddable Web Component widget
+      with Shadow DOM isolation, rate limiting, CORS support, structured logging, and
+      Docker-ready deployment.
+    </p>
+
+    <div class="embed-section">
+      <h2>Embed on Your Site</h2>
+      <p>Add this snippet to any HTML page:</p>
+      <pre><code>&lt;script async src="https://your-domain.com/static/chat-widget.js"
+  data-api-url="https://your-domain.com/api"
+  data-persona-name="Your Name"
+  data-accent-color="#1e3a8a"&gt;&lt;/script&gt;</code></pre>
+      <p style="margin-top: 12px; font-size: 13px; color: #6b7280;">
+        Without other scripts the widget renders bold, inline code, links and line breaks. For
+        full markdown, load <code>marked.js</code> and <code>DOMPurify</code> before it: the
+        widget uses <code>marked.js</code> only when <code>DOMPurify</code> is there too.
+      </p>
+      <p style="margin-top: 12px; font-size: 13px; color: #6b7280;">
+        Any element with <code>data-chat-open</code> opens the chat when clicked, like the button
+        at the top of this page. Give it <code>hidden</code>: the widget shows it, and the
+        bubble, only once the backend answers its health check.
+      </p>
+    </div>
+  </div>
+
+  <!-- Chat widget -->
+  <chat-widget
+    data-api-url="/api"
+    data-persona-name="John"
+    data-accent-color="#1e3a8a"
+    data-greeting="Hey! I'm John's AI twin. Ask me about my work, projects, or anything tech.">
+  </chat-widget>
+  <script async src="/static/chat-widget.js"></script>
+</body>
+</html>
