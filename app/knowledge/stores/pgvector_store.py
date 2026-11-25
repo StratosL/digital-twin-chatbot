@@ -59,7 +59,8 @@ class PgvectorStore:
                         "answer = EXCLUDED.answer, embedding = EXCLUDED.embedding"
                     ),
                     {
-                        "id": entry.id,
+                        # knowledge_entries.id is an integer column, and asyncpg refuses "1"
+                        "id": int(entry.id),
                         "cat": str(entry.metadata.get("category", "")),
                         "q": str(entry.metadata.get("question", "")),
                         "a": entry.text,
@@ -102,7 +103,7 @@ class PgvectorStore:
         async with self._session_factory() as session:
             await session.execute(
                 text("DELETE FROM knowledge_entries WHERE id = ANY(:ids)"),
-                {"ids": ids},
+                {"ids": [int(entry_id) for entry_id in ids]},
             )
             await session.commit()
         logger.info("knowledge.stores.pgvector.deleted", count=len(ids))
