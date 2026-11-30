@@ -30,6 +30,9 @@ This is the code behind the twin on [stratoslouvaris.gr](https://stratoslouvaris
 with a sample persona instead of the real one: **John Doe is made up**, and so is everything in
 `app/knowledge/data/knowledge.json`, the deny list and the prompt. The engine is the same.
 
+The write-up follows one message from the widget to the reply:
+[Digital Twin Chatbot: How I Built an Open-Source AI Twin for My Website](https://blog.stratoslouvaris.gr/digital-twin-chatbot/).
+
 **What makes it different:**
 - **Guards on the stream, not after it**: every chunk is checked against the reply so far
   before the visitor sees it, so a blocked word split across two chunks is still caught
@@ -339,6 +342,7 @@ make scrub-corpus
 
 | Resource | Description |
 |----------|-------------|
+| **[The article](https://blog.stratoslouvaris.gr/digital-twin-chatbot/)** | How the twin works and why: the path of one message, the streaming guard, store nothing |
 | **[DECISIONS.md](DECISIONS.md)** | Every decision and bug fix the code cites (`D-3`, `LIVE-1`, ...), with the reason behind it |
 | **[CLAUDE.md](CLAUDE.md)** | Commands, layers, testing patterns and gotchas, written for a coding agent |
 | **[.env.example](.env.example)** | Every setting, with a comment on what it does |
@@ -508,6 +512,6 @@ pass, so run `make ci` first.
 
 **Made by Stratos Louvaris**
 
-[Live twin](https://stratoslouvaris.gr) • [Decisions](DECISIONS.md) • [Report Issue](https://github.com/StratosL/digital-twin-chatbot/issues)
+[Live twin](https://stratoslouvaris.gr) • [Article](https://blog.stratoslouvaris.gr/digital-twin-chatbot/) • [Decisions](DECISIONS.md) • [Report Issue](https://github.com/StratosL/digital-twin-chatbot/issues)
 
 </div>
