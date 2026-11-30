@@ -1,6 +1,10 @@
 # Digital Twin Chatbot - An AI Twin for Your Personal Website
 
 <div align="center">
+  <img src="docs/cover.jpg" alt="Digital Twin Chatbot: a developer at a laptop says &quot;Hey Twin!&quot; and an AI twin on the monitor waves back, &quot;Ready to assist!&quot;" width="100%">
+</div>
+
+<div align="center">
 
 ![CI](https://github.com/StratosL/digital-twin-chatbot/actions/workflows/ci.yml/badge.svg)
 ![GitHub stars](https://img.shields.io/github/stars/StratosL/digital-twin-chatbot?style=social)
