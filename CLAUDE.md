@@ -70,6 +70,7 @@ POST /api/conversations/{id}/messages/stream
 - The suite needs no API key and no `.env`; the autouse `turnstile_off` fixture empties both Turnstile keys whatever `.env` holds
 - `live` marker = real model and embedding calls (red-team live layer); `make test`/`make ci` deselect it. Run: `RED_TEAM_LIVE=1 uv run pytest -m live -v`
 - `tests/unit/` = mocked deps, `tests/integration/` = HTTP via ASGI transport
+- `tests/integration/test_pgvector_store.py` runs only with `PGVECTOR_TEST_URL` set: a real PostgreSQL with pgvector, the drivers from `uv run --extra postgres` (CI job `pgvector`)
 
 ## Gotchas
 

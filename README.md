@@ -161,6 +161,10 @@ RED_TEAM_LIVE=1 uv run pytest -m live -v
 It needs `OPENROUTER_API_KEY`, makes roughly 30 to 60 model requests, and writes every reply to
 `data/red-team-live.txt`. Read that file: the checks cannot judge everything.
 
+The pgvector store is tested against a real PostgreSQL in CI's `pgvector` job. To run it
+locally, start the `pgvector/pgvector` image and set `PGVECTOR_TEST_URL`: the commands are at
+the top of `tests/integration/test_pgvector_store.py`.
+
 ## License
 
 MIT
