@@ -51,6 +51,9 @@ data/
 .claude/
 .agents/
 
+# Excalidraw sources of the diagrams (only the exported PNGs are committed)
+*.excalidraw
+
 # OS
 .DS_Store
 Thumbs.db
