@@ -1,5 +1,6 @@
 """LangFuse traces carry no chat text (D-3): checked at the span exporter, with a real run."""
 
+import base64
 import json
 
 from opentelemetry.sdk.trace import TracerProvider
@@ -18,7 +19,7 @@ from pydantic_ai.models.function import AgentInfo, FunctionModel
 from pydantic_ai.models.instrumented import InstrumentationSettings
 
 from app.agent.agent import chatbot_agent
-from app.core.observability import instrumentation_settings
+from app.core.observability import instrumentation_settings, otlp_headers
 
 MESSAGE = "My name is Zorblax and my favourite fruit is the plum."
 QUERY = "Zorblax plum projects"
@@ -87,3 +88,13 @@ async def test_with_content_on_the_same_run_would_trace_the_chat(chatbot_deps):
     )
 
     assert "zorblax" in traced
+
+
+def test_otlp_headers_ask_for_v4_ingestion():
+    """Without the version header LangFuse holds the spans back up to 10 minutes."""
+    headers = otlp_headers("pk-lf-test", "sk-lf-test")
+
+    assert headers["x-langfuse-ingestion-version"] == "4"
+    assert (
+        headers["Authorization"] == "Basic " + base64.b64encode(b"pk-lf-test:sk-lf-test").decode()
+    )
