@@ -211,6 +211,11 @@ For a public deploy:
 
 ## 🏗️ Architecture
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture_dark.png">
+  <img alt="The path of one visitor message: the widget posts it, ChatService runs the caps, the canned greeting and the input guard, any of which can reply without the model, then the Pydantic AI agent searches the vector store and calls the model through OpenRouter, and every streamed chunk passes the output guard before it reaches the widget over SSE. Live chats and the daily counts stay in memory only." src="docs/architecture.png">
+</picture>
+
 **Tech Stack:**
 
 | Component | Technology | Purpose |
