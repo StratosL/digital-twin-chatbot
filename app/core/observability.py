@@ -23,6 +23,16 @@ def instrumentation_settings(
     return InstrumentationSettings(tracer_provider=tracer_provider, include_content=False)
 
 
+def otlp_headers(public_key: str, secret_key: str) -> dict[str, str]:
+    """Headers for LangFuse's OTLP endpoint.
+
+    `x-langfuse-ingestion-version: 4` puts the spans on LangFuse v4's real-time ingestion.
+    Without it they take the legacy path and show up only after a delay of up to 10 minutes.
+    """
+    auth = base64.b64encode(f"{public_key}:{secret_key}".encode()).decode()
+    return {"Authorization": f"Basic {auth}", "x-langfuse-ingestion-version": "4"}
+
+
 def setup_observability() -> None:
     """Configure OpenTelemetry + LangFuse tracing. No-op if keys not configured."""
     if not settings.langfuse_public_key or not settings.langfuse_secret_key:
@@ -35,15 +45,10 @@ def setup_observability() -> None:
         from opentelemetry.sdk.trace.export import BatchSpanProcessor
         from opentelemetry.trace import set_tracer_provider
 
-        # Build OTLP endpoint and auth header
         endpoint = f"{settings.langfuse_base_url}/api/public/otel"
-        auth = base64.b64encode(
-            f"{settings.langfuse_public_key}:{settings.langfuse_secret_key}".encode()
-        ).decode()
-
         exporter = OTLPSpanExporter(
             endpoint=f"{endpoint}/v1/traces",
-            headers={"Authorization": f"Basic {auth}"},
+            headers=otlp_headers(settings.langfuse_public_key, settings.langfuse_secret_key),
         )
 
         provider = TracerProvider()
